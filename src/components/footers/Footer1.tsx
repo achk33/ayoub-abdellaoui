@@ -1,0 +1,124 @@
+import { Link } from "react-router-dom";
+import Demomodal from "../modals/Demomodal";
+import Chat from "../common/Chat";
+import DemoToggler from "../common/DemoToggler";
+import ScrollTop from "../common/ScrollTop";
+import Sidebar from "../headers/Sidebar";
+import MobileMenu from "../headers/MobileMenu";
+import MobileMenuOnepage from "../headers/MobileMenuOnepage";
+import { footerLinks, footerLinksWhite } from "@/data/footerLinks";
+export default function Footer1({
+  darkLogo = "/assets/images/logo/white-logo.png",
+  lightLogo = "/assets/images/logo/white-logo.png",
+}) {
+  return (
+    <>
+      <footer className="footer-area footer-style-one-wrapper bg-color-footer bg_images tmp-section-gap">
+        <div className="container">
+          <div className="footer-main footer-style-one">
+            <div className="row g-5">
+              <div className="col-lg-5 col-md-6">
+                <div className="single-footer-wrapper border-right mr--20">
+                  <div className="logo">
+                    <Link to={`/`}>
+                      <img
+                        loading="lazy"
+                        className="logo-dark"
+                        alt="Ayoub Abdellaoui Portfolio Logo"
+                        src={darkLogo}
+                        width={121}
+                        height={41}
+                      />
+                      <img
+                        loading="lazy"
+                        className="logo-white"
+                        alt="Ayoub Abdellaoui Portfolio Logo"
+                        src={lightLogo}
+                        width={121}
+                        height={40}
+                      />
+                    </Link>
+                  </div>
+                  <p className="description">
+                    <span>Get Ready</span> To Create Great
+                  </p>
+                  <form
+                    onSubmit={(e) => e.preventDefault()}
+                    className="newsletter-form-1 mt--40"
+                  >
+                    <input type="email" placeholder="Email Adress" />
+                    <span className="form-icon">
+                      <i className="fa-regular fa-envelope" />
+                    </span>
+                  </form>
+                </div>
+              </div>
+              <div className="col-lg-4 col-md-6">
+                <div className="single-footer-wrapper quick-link-wrap">
+                  <h5 className="ft-title">Quick Link</h5>
+                  <ul className="ft-link tmp-link-animation dark-content">
+                    {footerLinks.map((item, index) => (
+                      <li key={index}>
+                        <Link to={item.href}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="ft-link tmp-link-animation light-content2">
+                    {footerLinksWhite.map((item, index) => (
+                      <li key={index}>
+                        <Link to={item.href}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-3 col-md-6">
+                <div className="single-footer-wrapper contact-wrap">
+                  <h5 className="ft-title">Contact</h5>
+                  <ul className="ft-link tmp-link-animation">
+                    <li>
+                      <span className="ft-icon">
+                        <i className="fa-solid fa-envelope" />
+                      </span>
+                      <a href="#">abdellaoui.ayoub@etu.uae.ac.ma</a>
+                    </li>
+                    <li>
+                      <span className="ft-icon">
+                        <i className="fa-solid fa-location-dot" />
+                      </span>
+                      3891 Ranchview Dr. Richardson
+                    </li>
+                    <li>
+                      <span className="ft-icon">
+                        <i className="fa-solid fa-phone" />
+                      </span>
+                      <a href="#">+212 773-801030</a>
+                    </li>
+                  </ul>
+                  <div className="social-link footer">
+                    <a href="#">
+                      <i className="fa-brands fa-instagram" />
+                    </a>
+                    <a href="https://linkedin.com/in/ayoub-abdellaoui-ai"> <i className="fa-brands fa-linkedin-in" />
+                    </a>
+                    <a href="#">
+                      <i className="fa-brands fa-twitter" />
+                    </a>
+                    <a href="https://github.com/ayoub-abdellaoui-ai"> <i className="fa-brands fa-github" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>{" "}
+      <Demomodal />
+      <Chat />
+      <DemoToggler /> <ScrollTop />
+      <Sidebar />
+      <MobileMenu />
+      <MobileMenuOnepage />
+    </>
+  );
+}
